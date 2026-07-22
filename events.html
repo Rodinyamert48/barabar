@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinlikler - Bar a Bar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header-component></header-component>
+
+        <div class="pt-28 pb-12 px-6 text-center">
+            <h1 class="section-title">ETKİNLİKLER</h1>
+            <p class="text-slate-400">Kaçırma, yerini ayırt!</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 pb-20">
+            <div class="flex flex-wrap gap-3 justify-center mb-12">
+                <button v-for="f in filters" :key="f.value"
+                    class="px-5 py-2 rounded-full font-medium transition-all duration-200 cursor-pointer"
+                    :class="activeFilter === f.value ? 'bg-amber-500 text-slate-900' : 'bg-slate-700 text-slate-300 hover:bg-slate-600'"
+                    @click="activeFilter = f.value">
+                    {{ f.label }}
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div v-for="(ev, idx) in filteredEvents" :key="idx" class="card">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="tag" :class="ev.tag === 'live' ? 'tag-live' : 'tag-upcoming'">
+                            {{ ev.tag === 'live' ? '● CANLI' : 'YAKLAŞAN' }}
+                        </span>
+                        <span class="text-slate-500 text-sm">{{ ev.date }} • {{ ev.time }}</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">{{ ev.title }}</h3>
+                    <p class="text-slate-400 mb-4">{{ ev.desc }}</p>
+                    <a href="reservation.html" class="btn-primary text-sm" v-if="ev.tag !== 'live'">Rezervasyon Yap</a>
+                    <span v-else class="text-emerald-500 font-semibold text-sm">Şu an yayında!</span>
+                </div>
+            </div>
+
+            <div v-if="filteredEvents.length === 0" class="text-center py-20">
+                <p class="text-slate-400 text-lg">Bu filtrede etkinlik bulunamadı.</p>
+            </div>
+        </div>
+
+        <footer-component></footer-component>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const app = createApp({
+            setup() {
+                const events = ref(eventData);
+                const activeFilter = ref('all');
+                const filters = [
+                    { label: 'Tümü', value: 'all' },
+                    { label: 'Canlı', value: 'live' },
+                    { label: 'Yaklaşan', value: 'upcoming' },
+                ];
+                const filteredEvents = computed(() => {
+                    if (activeFilter.value === 'all') return events.value;
+                    return events.value.filter(e => e.tag === activeFilter.value);
+                });
+                return { events, activeFilter, filters, filteredEvents };
+            }
+        });
+        app.component('header-component', HeaderComponent);
+        app.component('footer-component', FooterComponent);
+        app.mount('#app');
+    </script>
+</body>
+</html>

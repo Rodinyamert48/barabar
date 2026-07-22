@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervasyon - Bar a Bar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header-component></header-component>
+
+        <div class="pt-28 pb-12 px-6 text-center">
+            <h1 class="section-title">REZERVASYON</h1>
+            <p class="text-slate-400">Yerini ayırt, maç keyfini ön sırada yaşa</p>
+        </div>
+
+        <div class="max-w-2xl mx-auto px-6 pb-24">
+            <div class="card">
+                <form @submit.prevent="submitForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-slate-300 mb-2 text-sm font-medium">Ad Soyad *</label>
+                            <input type="text" v-model="form.name" class="form-input" placeholder="Adınız Soyadınız" required>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-2 text-sm font-medium">Telefon *</label>
+                            <input type="tel" v-model="form.phone" class="form-input" placeholder="05XX XXX XX XX" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-slate-300 mb-2 text-sm font-medium">Tarih *</label>
+                            <input type="date" v-model="form.date" class="form-input" :min="today" required>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-2 text-sm font-medium">Saat *</label>
+                            <select v-model="form.time" class="form-input" required>
+                                <option value="" disabled>Saat seçin</option>
+                                <option v-for="t in timeSlots" :key="t" :value="t">{{ t }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-slate-300 mb-2 text-sm font-medium">Kişi Sayısı *</label>
+                            <input type="number" v-model.number="form.guests" class="form-input" min="1" max="20" placeholder="Kaç kişi?" required>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-2 text-sm font-medium">Etkinlik</label>
+                            <select v-model="form.event" class="form-input">
+                                <option value="">Etkinlik seçin (opsiyonel)</option>
+                                <option v-for="e in events" :key="e.title" :value="e.title">{{ e.title }} - {{ e.date }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-slate-300 mb-2 text-sm font-medium">Özel İstek</label>
+                        <textarea v-model="form.note" class="form-input" rows="3" placeholder="Varsa özel bir isteğiniz..."></textarea>
+                    </div>
+
+                    <div v-if="submitted" class="bg-emerald-500/20 border border-emerald-500 text-emerald-500 p-4 rounded-lg mb-6 text-center">
+                        <p class="font-semibold">✓ Rezervasyon talebiniz alındı!</p>
+                        <p class="text-sm mt-1">Sizinle en kısa sürede iletişime geçeceğiz.</p>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full text-lg" :disabled="submitted">
+                        {{ submitted ? 'TALEP ALINDI' : 'REZERVASYON TALEBİ GÖNDER' }}
+                    </button>
+                </form>
+            </div>
+
+            <div class="mt-8 card">
+                <h3 class="font-display text-xl text-amber-500 mb-4">📞 İletişim</h3>
+                <p class="text-slate-400">Telefonla rezervasyon için: <strong class="text-white">(212) 555 0 555</strong></p>
+                <p class="text-slate-400 mt-2">Adres: <strong class="text-white">İstiklal Cad. No:42, Beyoğlu/İstanbul</strong></p>
+            </div>
+        </div>
+
+        <footer-component></footer-component>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const app = createApp({
+            setup() {
+                const events = ref(eventData);
+                const today = ref(new Date().toISOString().split('T')[0]);
+                const timeSlots = ['14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00', '00:00'];
+                const form = reactive({ name: '', phone: '', date: '', time: '', guests: 1, event: '', note: '' });
+                const submitted = ref(false);
+
+                const submitForm = () => {
+                    if (!form.name || !form.phone || !form.date || !form.time) return;
+                    submitted.value = true;
+                    setTimeout(() => {
+                        submitted.value = false;
+                        form.name = ''; form.phone = ''; form.date = ''; form.time = ''; form.guests = 1; form.event = ''; form.note = '';
+                    }, 5000);
+                };
+
+                return { events, today, timeSlots, form, submitted, submitForm };
+            }
+        });
+        app.component('header-component', HeaderComponent);
+        app.component('footer-component', FooterComponent);
+        app.mount('#app');
+    </script>
+</body>
+</html>

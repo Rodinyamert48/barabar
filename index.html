@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar a Bar - Spor & Eğlence Merkezi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header-component></header-component>
+
+        <section class="hero-section">
+            <div class="relative z-10 text-center px-6">
+                <h1 class="font-display text-8xl md:text-9xl text-amber-500 leading-none mb-4">BAR<span class="text-emerald-500">a</span>BAR</h1>
+                <p class="text-slate-300 text-xl md:text-2xl mb-8 tracking-wide">ŞEHRİN EN HEYECANLI SPOR BARINA HOŞ GELDİN</p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href="menu.html" class="btn-primary">MENÜYÜ İNCELE</a>
+                    <a href="reservation.html" class="btn-outline">REZERVASYON YAP</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="section-title">NEDEN BAR a BAR?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <div class="card text-center">
+                        <div class="text-5xl mb-4">📺</div>
+                        <h3 class="font-display text-2xl text-amber-500 mb-3">DEV EKRANLAR</h3>
+                        <p class="text-slate-400">8 adet 4K dev ekran, her köşeden maç keyfi. Her koltuğun önünde ekran!</p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="text-5xl mb-4">🍺</div>
+                        <h3 class="font-display text-2xl text-amber-500 mb-3">50+ BİRA ÇEŞİDİ</h3>
+                        <p class="text-slate-400">Yerli ve ithal 50'den fazla bira çeşidi, fıçı ve şişe seçenekleri.</p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="text-5xl mb-4">🎵</div>
+                        <h3 class="font-display text-2xl text-amber-500 mb-3">CANLI MÜZİK</h3>
+                        <p class="text-slate-400">Her Cuma ve Cumartesi canlı performanslar, DJ setleri, özel etkinlik geceleri.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 bg-slate-800/50">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="flex-1">
+                        <h2 class="section-title">HAFTANIN<br>ETKİNLİĞİ</h2>
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="tag tag-live">● CANLI</span>
+                                <span class="text-slate-400 text-sm">31 Mayıs 2026 • 21:45</span>
+                            </div>
+                            <h3 class="font-display text-3xl text-white mb-2">Şampiyonlar Ligi Finali</h3>
+                            <p class="text-slate-400 mb-6">Dev ekranda dev final! Tüm ekranlarımızda eş zamanlı yayın. özel final menüleri ve sürpriz ikramlar.</p>
+                            <a href="events.html" class="btn-primary">TÜM ETKİNLİKLER</a>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&q=80" alt="Bar a Bar" class="rounded-xl w-full shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="section-title">GALERİ</h2>
+                <p class="text-slate-400 mb-12">Mekanımızdan kareler</p>
+                <div class="gallery-grid">
+                    <div class="gallery-item" v-for="img in gallery.slice(0,6)" :key="img.src" @click="openLightbox(img)">
+                        <img :src="img.src" :alt="img.title">
+                        <div class="overlay"><span class="text-white text-xl font-display">🔍</span></div>
+                    </div>
+                </div>
+                <a href="gallery.html" class="btn-outline mt-10 inline-block">TÜMÜNÜ GÖR</a>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 bg-slate-800/50">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="section-title">REZERVASYON</h2>
+                <p class="text-slate-400 mb-8">Büyük maç günlerinde yerinizi ayırtın, ön sıradan izleyin.</p>
+                <a href="reservation.html" class="btn-primary">HEMEN AYIRT</a>
+            </div>
+        </section>
+
+        <footer-component></footer-component>
+
+        <div v-if="lightboxImg" class="lightbox" @click="closeLightbox">
+            <button class="lightbox-close">&times;</button>
+            <img :src="lightboxImg.src" :alt="lightboxImg.title" @click.stop>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const app = createApp({
+            setup() {
+                const gallery = ref(galleryData);
+                const lightboxImg = ref(null);
+                const openLightbox = (img) => { lightboxImg.value = img; };
+                const closeLightbox = () => { lightboxImg.value = null; };
+                return { gallery, lightboxImg, openLightbox, closeLightbox };
+            }
+        });
+        app.component('header-component', HeaderComponent);
+        app.component('footer-component', FooterComponent);
+        app.mount('#app');
+    </script>
+</body>
+</html>

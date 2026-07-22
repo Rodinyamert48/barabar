@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menü - Bar a Bar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header-component></header-component>
+
+        <div class="pt-28 pb-12 px-6 text-center">
+            <h1 class="section-title">MENÜ</h1>
+            <p class="text-slate-400">Lezzetli seçenekler, keyifli anlar</p>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 pb-8">
+            <div class="flex flex-wrap gap-3 justify-center mb-12">
+                <button v-for="cat in categories" :key="cat"
+                    class="px-5 py-2 rounded-full font-medium transition-all duration-200 cursor-pointer"
+                    :class="activeCat === cat ? 'bg-amber-500 text-slate-900' : 'bg-slate-700 text-slate-300 hover:bg-slate-600'"
+                    @click="activeCat = cat">
+                    {{ cat }}
+                </button>
+                <button v-if="activeCat !== 'Tümü'" @click="activeCat = 'Tümü'"
+                    class="px-5 py-2 rounded-full bg-slate-700 text-slate-300 font-medium hover:bg-slate-600 transition-all duration-200 cursor-pointer">
+                    Tümünü Göster
+                </button>
+            </div>
+
+            <div v-for="cat in menuItems" :key="cat.category" v-show="activeCat === 'Tümü' || activeCat === cat.category" class="mb-12">
+                <h2 class="font-display text-3xl text-amber-500 mb-6 border-b border-slate-700 pb-3">{{ cat.category }}</h2>
+                <div class="card">
+                    <div v-for="(item, idx) in cat.items" :key="idx" class="menu-item">
+                        <div>
+                            <div class="menu-item-name">{{ item.name }}</div>
+                            <div class="menu-item-desc">{{ item.desc }}</div>
+                        </div>
+                        <div class="menu-item-price">{{ item.price }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div v-if="activeCat !== 'Tümü' && !menuItems.some(c => c.category === activeCat)" class="text-center py-20">
+                <p class="text-slate-400 text-lg">Bu kategoride ürün bulunamadı.</p>
+            </div>
+        </div>
+
+        <footer-component></footer-component>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const app = createApp({
+            setup() {
+                const menuItems = ref(menuData);
+                const categories = computed(() => ['Tümü', ...menuItems.value.map(c => c.category)]);
+                const activeCat = ref('Tümü');
+                return { menuItems, categories, activeCat };
+            }
+        });
+        app.component('header-component', HeaderComponent);
+        app.component('footer-component', FooterComponent);
+        app.mount('#app');
+    </script>
+</body>
+</html>

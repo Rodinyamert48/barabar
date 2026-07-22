@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - Bar a Bar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header-component></header-component>
+
+        <div class="pt-28 pb-12 px-6 text-center">
+            <h1 class="section-title">HAKKIMIZDA</h1>
+        </div>
+
+        <section class="max-w-6xl mx-auto px-6 pb-20">
+            <div class="flex flex-col md:flex-row gap-12 items-center mb-20">
+                <div class="flex-1">
+                    <h2 class="font-display text-4xl text-amber-500 mb-6">BİZ KİMİZ?</h2>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Bar a Bar, 2022 yılında iki arkadaşın hayalini gerçekleştirmek için yola çıktı.
+                        Spor tutkunlarının buluşma noktası olmayı hedefleyen mekanımız, kısa sürede
+                        İstanbul'un en gözde spor barlarından biri haline geldi.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Dev ekranlarımızda Premier League'den Şampiyonlar Ligi'ne, NBA'den UFC'ye
+                        her maçı canlı yayınlıyoruz. 50'den fazla bira çeşidimiz, uzman barmenlerimizin
+                        hazırladığı kokteyller ve nefis mutfağımızla unutulmaz bir deneyim sunuyoruz.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        Haftanın her günü açık olan mekanımızda canlı müzik etkinlikleri, özel
+                        organizasyonlar ve turnuva geceleri düzenliyoruz. Siz de bu ailenin bir
+                        parçası olun!
+                    </p>
+                </div>
+                <div class="flex-1">
+                    <img src="https://images.unsplash.com/photo-1559304822-5f8cb55f33c1?w=600&q=80" alt="Bar a Bar" class="rounded-xl w-full shadow-2xl">
+                </div>
+            </div>
+
+            <h2 class="section-title text-center mb-12">EKİBİMİZ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div v-for="member in team" :key="member.name" class="card text-center">
+                    <div class="w-24 h-24 rounded-full bg-slate-700 mx-auto mb-4 flex items-center justify-center text-4xl overflow-hidden">
+                        <img :src="member.avatar" :alt="member.name" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-display text-xl text-amber-500 mb-1">{{ member.name }}</h3>
+                    <p class="text-slate-400 text-sm">{{ member.role }}</p>
+                </div>
+            </div>
+        </section>
+
+        <footer-component></footer-component>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const app = createApp({
+            setup() {
+                const team = [
+                    { name: 'Mehmet Yılmaz', role: 'Kurucu & İşletmeci', avatar: 'https://i.pravatar.cc/150?u=mehmet' },
+                    { name: 'Ali Demir', role: 'Kurucu & Şef Barmen', avatar: 'https://i.pravatar.cc/150?u=ali' },
+                    { name: 'Ayşe Kaya', role: 'Etkinlik & Pazarlama', avatar: 'https://i.pravatar.cc/150?u=ayse' },
+                ];
+                return { team };
+            }
+        });
+        app.component('header-component', HeaderComponent);
+        app.component('footer-component', FooterComponent);
+        app.mount('#app');
+    </script>
+</body>
+</html>
