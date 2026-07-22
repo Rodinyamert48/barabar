@@ -1,36 +1,77 @@
-# Bar a Bar — Sports Bar Website (Demo)
+# Bar a Bar — Spor Bar Web Sitesi (Demo)
 
-**Bar a Bar** is a demo website for a sports bar concept, built as a single-page-application-style multi-page site using **HTML**, **Tailwind CSS**, **Vue 3**, and vanilla **JavaScript**.
+> ⚠️ **Bu bir demo projesidir.** Sitedeki tüm içerikler, görseller, fiyatlar, etkinlik bilgileri ve kişi verileri yalnızca tanıtım amaçlıdır. Gerçek bir işletmeyi temsil etmez.
 
-> ⚠️ **This is a demo project.** All content, images, prices, and event data are for demonstration purposes only. Not a real business.
+**Bar a Bar**, bir spor bar konsepti için hazırlanmış, çok sayfalı, demo amaçlı bir web sitesidir. HTML, Tailwind CSS, Vue 3 ve saf JavaScript kullanılarak geliştirilmiştir. Herhangi bir derleme aracı veya sunucu gerektirmez — tarayıcıda doğrudan açılır.
 
-## Pages
+---
 
-| Page | Description |
-|------|-------------|
-| `index.html` | Homepage with hero section, highlights, event spotlight, gallery preview |
-| `menu.html` | Categorized drink & food menu with Vue-powered category filtering |
-| `events.html` | Sports events & live music calendar with live/upcoming filter |
-| `reservation.html` | Table booking form (Vue 3 reactive form) |
-| `about.html` | About the bar and team profiles |
-| `gallery.html` | Photo gallery with Vue-powered lightbox |
+## Sayfalar
 
-## Tech Stack
+### 🏠 Ana Sayfa (`index.html`)
+- Tam ekran hero bölümü (animasyonlu arka plan efekti)
+- "Neden Bar a Bar?" öne çıkan özellikler (dev ekranlar, 50+ bira, canlı müzik)
+- Haftanın etkinliği vitrini
+- Galeri önizleme (Vue lightbox ile)
+- Rezervasyon çağrı butonu
 
-- **HTML5** — Structure
-- **Tailwind CSS** (CDN) — Utility-first styling
-- **Vue 3** (CDN, production build) — Reactive components & interactivity
-- **Pure CSS** (`style.css`) — Custom theme, animations, fonts (Bebas Neue + Inter)
+### 🍽️ Menü (`menu.html`)
+- 5 kategoride toplam 25+ ürün: Biralar, Kokteyller, Shotlar, Atıştırmalıklar, Ana Yemekler
+- Vue ile kategorilere göre filtreleme (buton tabanlı)
+- Her ürün: ad, açıklama, fiyat
 
-## Running
+### 📅 Etkinlikler (`events.html`)
+- Maç yayınları ve canlı müzik etkinlik takvimi
+- Canlı / Yaklaşan filtreleme
+- Aktif yayında olan etkinlikler için animasyonlu "CANLI" etiketi
 
-Just open any `.html` file in a browser. No build step, no server required.
+### 📞 Rezervasyon (`reservation.html`)
+- Vue 3 ile yönetilen rezervasyon formu
+- Ad, telefon, tarih, saat, kişi sayısı, etkinlik seçimi ve özel istek alanları
+- Anlık doğrulama, başarılı gönderim sonrası geri bildirim
+- İletişim bilgileri kartı
+
+### 👥 Hakkımızda (`about.html`)
+- Barın hikayesi (kuruluş, vizyon)
+- Ekip üyeleri profilleri (avatar, isim, rol)
+
+### 🖼️ Galeri (`gallery.html`)
+- 9 adet demo görselden oluşan grid galeri
+- Vue lightbox: resme tıklayınca tam ekran önizleme
+- ESC tuşu ile kapatma desteği
+
+---
+
+## Kullanılan Teknolojiler
+
+| Teknoloji | Amaç |
+|-----------|------|
+| **HTML5** | Sayfa yapısı ve semantik işaretleme |
+| **Tailwind CSS** (Play CDN) | Utility-first stil sistemi, responsive tasarım |
+| **Vue 3** (CDN — production build) | Reaktif bileşenler, filtreleme, form yönetimi, lightbox |
+| **CSS** (`style.css`) | Özel tema (amber/slate paleti), animasyonlar, tipografi (Bebas Neue + Inter) |
+| **JavaScript** (`app.js`) | Vue bileşenleri (HeaderComponent, FooterComponent), sabit veri (menü, etkinlik, galeri) |
+
+---
+
+## Çalıştırma
+
+Herhangi bir kurulum gerektirmez. `hack/` klasöründeki `.html` dosyalarından herhangi birini tarayıcıda açmanız yeterlidir.
 
 ```bash
-# Or serve locally with any static server
+# İsterseniz basit bir statik sunucu ile de çalıştırabilirsiniz:
 npx serve .
 ```
 
-## License
+Tüm sayfalar arasında gezinmek için üst navigasyon menüsünü kullanabilirsiniz.
 
-MIT
+---
+
+## Tasarım Kararları
+
+- **Renk paleti:** Amber (#F59E0B) — enerji ve sıcaklık; Emerald (#10B981) — tazelik ve kontrast; Slate tonları — karanlık, sportif bir atmosfer.
+- **Tipografi:** Başlıklarda Bebas Neue (etkileyici, bold, sporcu), gövde metinlerinde Inter (okunabilir, modern).
+- **Karanlık tema:** Spor barlarının loş ışıklı atmosferini yansıtmak için koyu slate zemin, açık metin ve amber vurgular.
+- **Vue kullanımı:** Menü filtresi, etkinlik filtresi, rezervasyon formu ve lightbox gibi interaktif öğelerde reaktiflik sağlamak için.
+- **Tailwind CSS:** Hızlı stil verimi ve responsive tasarım için utility-first yaklaşım.
+- **Alt klasör yok:** Tüm dosyalar doğrudan proje kökünde, basitlik ve taşınabilirlik için.
